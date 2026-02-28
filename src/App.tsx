@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
+import axios from "axios"
 import SearchBar from "./components/SearchBar"
 import UserList from "./components/UserList"
+import Navbar from "./components/Navbar"
 import type { User } from "./types/user"
 
 function App() {
@@ -13,10 +15,8 @@ function App() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await fetch("https://jsonplaceholder.typicode.com/users")
-        if (!res.ok) throw new Error("Failed to fetch users")
-        const data: User[] = await res.json()
-        setUsers(data)
+        const response = await axios.get<User[]>("https://jsonplaceholder.typicode.com/users")
+        setUsers(response.data)
       } catch (error) {
         console.error(error)
         setError("Something went wrong")
@@ -46,18 +46,28 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6">
-      <h1 className="text-4xl font-bold text-center mb-8">
-        User Directory
-      </h1>
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white">
+      <Navbar />
+      <div className="p-6">
+        <h1 className="text-4xl font-bold text-center mb-8">
+          User Directory
+        </h1>
 
-      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <div>
+          
+          <ul className="list-disc list-inside space-y-1 text-sm text-gray-200">
+           
+          </ul>
+        </div>
 
-      <UserList
-        users={filteredUsers}
-        expandedUserId={expandedUserId}
-        setExpandedUserId={setExpandedUserId}
-      />
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+
+        <UserList
+          users={filteredUsers}
+          expandedUserId={expandedUserId}
+          setExpandedUserId={setExpandedUserId}
+        />
+      </div>
     </div>
   )
 }

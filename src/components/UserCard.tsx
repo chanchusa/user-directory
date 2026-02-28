@@ -16,8 +16,13 @@ function UserCard({ user, expandedUserId, setExpandedUserId }: Props) {
   return (
     <div
       onClick={handleClick}
-      className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+      className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col items-center text-center"
     >
+      <img
+        src={`https://i.pravatar.cc/150?u=${user.id}`}
+        alt={user.name}
+        className="w-20 h-20 rounded-full mb-4"
+      />
       <h2 className="text-xl font-semibold">{user.name}</h2>
       <p className="text-gray-300">{user.email}</p>
       <p className="text-indigo-400 text-sm">{user.company.name}</p>
